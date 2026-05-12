@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Premium | Registro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: hsl(262, 80%, 60%);
+            --primary-dark: hsl(262, 80%, 50%);
+            --secondary: hsl(210, 80%, 60%);
+            --bg: hsl(222, 47%, 11%);
+            --surface: hsla(222, 47%, 20%, 0.6);
+            --text: hsl(0, 0%, 100%);
+            --text-muted: hsl(215, 20%, 65%);
+            --glass-border: hsla(0, 0%, 100%, 0.1);
+            --input-bg: hsla(0, 0%, 0%, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(262, 80%, 60%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(210, 80%, 60%, 0.15) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            perspective: 1000px;
+        }
+
+        .form-card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px hsla(262, 80%, 60%, 0.1);
+            background: hsla(0, 0%, 0%, 0.3);
+        }
+
+        select option {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 15px -3px rgba(103, 58, 183, 0.3);
+            margin-top: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(103, 58, 183, 0.4);
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: hsla(142, 70%, 45%, 0.2);
+            color: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+
+        #success-message h2 {
+            margin-bottom: 12px;
+            color: #10b981;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Radio & Scale Styling */
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .radio-item:hover {
+            background: hsla(0, 0%, 100%, 0.05);
+        }
+
+        .radio-item input {
+            width: auto;
+            accent-color: var(--primary);
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .scale-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .scale-item input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .scale-item span {
+            display: block;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .scale-item input:checked + span {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px hsla(262, 80%, 60%, 0.4);
+            color: white;
+        }
+
+        .scale-item:hover span {
+            background: hsla(0, 0%, 100%, 0.1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-card" id="form-card">
+            <header>
+                <h1>Registro de Prueba</h1>
+                <p class="subtitle">Complete los detalles para enviar a Google Sheets</p>
+            </header>
+
+            <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdcnljucDacdgEXNyrnwL0pDxmaKjQM6LgJc2XK5UpxvbRXTA/formResponse"
+                method="POST" target="hidden_iframe" id="main-form">
+
+                <!-- 1. NOMBRE COMPLETO -->
+                <div class="form-group">
+                    <label for="name">¿Cuál es tu nombre completo?</label>
+                    <input type="text" id="name" name="entry.105180737" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+                <!-- 2. CORREO ELECTRÓNICO -->
+                <div class="form-group">
+                    <label for="email">¿Cuál es tu correo electrónico de contacto?</label>
+                    <input type="email" id="email" name="entry.2101177659" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <!-- 3. FECHA -->
+                <div class="form-group">
+                    <label for="date">Fecha:</label>
+                    <input type="date" id="date" name="entry.2131386125">
+                </div>
+
+                <!-- 4. NAVEGADOR -->
+                <div class="form-group">
+                    <label for="browser">Navegador:</label>
+                    <select id="browser" name="entry.848870033">
+                        <option value="" disabled selected>Seleccione su navegador</option>
+                        <option value="Google Chrome">Google Chrome</option>
+                        <option value="Mozilla Firefox">Mozilla Firefox</option>
+                        <option value="Microsoft Edge">Microsoft Edge</option>
+                        <option value="Safari">Safari</option>
+                        <option value="Opera">Opera</option>
+                    </select>
+                </div>
+
+                <!-- 5. FUNCIONA CORRECTAMENTE (RADIO) -->
+                <div class="form-group">
+                    <label>¿Funciona correctamente?</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="entry.2128418515" value="Sí" required>
+                            <span class="radio-label">Sí</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="entry.2128418515" value="No" required>
+                            <span class="radio-label">No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 6. ESCALA DE USABILIDAD (1-5) -->
+                <div class="form-group">
+                    <label>Escala de usabilidad (1 al 5):</label>
+                    <div class="scale-group">
+                        <label class="scale-item">
+                            <input type="radio" name="entry.439652900" value="1" required>
+                            <span>1</span>
+                        </label>
+                        <label class="scale-item">
+                            <input type="radio" name="entry.439652900" value="2" required>
+                            <span>2</span>
+                        </label>
+                        <label class="scale-item">
+                            <input type="radio" name="entry.439652900" value="3" required>
+                            <span>3</span>
+                        </label>
+                        <label class="scale-item">
+                            <input type="radio" name="entry.439652900" value="4" required>
+                            <span>4</span>
+                        </label>
+                        <label class="scale-item">
+                            <input type="radio" name="entry.439652900" value="5" required>
+                            <span>5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 7. COMENTARIOS -->
+                <div class="form-group">
+                    <label for="comments">Comentarios:</label>
+                    <textarea id="comments" name="entry.1696879927" placeholder="Escriba sus comentarios aquí..."></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn">Enviar Formulario</button>
+            </form>
+        </div>
+
+        <div id="success-message" class="form-card hidden">
+            <div class="success-icon">✓</div>
+            <h2>¡Enviado con éxito!</h2>
+            <p class="subtitle">Tus datos han sido registrados correctamente en Google Sheets.</p>
+            <button onclick="resetForm()" style="margin-top: 30px; background: var(--input-bg);">Enviar otro</button>
+        </div>
+    </div>
+
+    <!-- Iframe oculto -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+    <script>
+        const form = document.getElementById('main-form');
+        const formCard = document.getElementById('form-card');
+        const successMessage = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', () => {
+            // Animación de carga en el botón
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.cursor = 'not-allowed';
+
+            // Simulamos un pequeño delay para la animación de éxito
+            // Google Forms procesa casi instantáneamente
+            setTimeout(() => {
+                formCard.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            }, 800);
+        });
+
+        function resetForm() {
+            form.reset();
+            submitBtn.textContent = 'Enviar Formulario';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            
+            successMessage.classList.add('hidden');
+            formCard.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+
+</html>
